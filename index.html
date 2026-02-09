@@ -1,0 +1,3398 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TRW Cars | Concessionária de Carros Premium</title>
+    <meta name="description" content="Concessionária especializada em carros premium com IA inteligente, custo real operacional e integrações exclusivas. Financiamento facilitado.">
+    
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🚗</text></svg>">
+    
+    <!-- Fontes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+    
+    <!-- AOS CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --blue-primary: #0A4DA2;
+            --blue-dark: #083872;
+            --blue-light: #3B82F6;
+            --yellow-primary: #FFD700;
+            --yellow-light: #FFF700;
+            --yellow-dark: #FFC400;
+            --black: #000000;
+            --dark-gray: #1C1C1C;
+            --medium-gray: #2A2A2A;
+            --white: #FFFFFF;
+            --light-gray: #F5F5F5;
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
+            --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.12);
+            --shadow-lg: 0 15px 40px rgba(0, 0, 0, 0.2);
+            --shadow-xl: 0 25px 50px rgba(0, 0, 0, 0.25);
+            --shadow-blue: 0 10px 25px rgba(10, 77, 162, 0.3);
+            --shadow-yellow: 0 10px 25px rgba(255, 215, 0, 0.3);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--black);
+            background-color: var(--white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header - Ajustado para 130px */
+        header {
+            background-color: var(--blue-primary);
+            color: var(--white);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow-lg);
+            backdrop-filter: blur(10px);
+            background-color: rgba(10, 77, 162, 0.95);
+            height: 130px;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            height: 130px;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        
+        .logo:hover {
+            transform: scale(1.03);
+        }
+        
+        .logo-icon {
+            background-color: var(--yellow-primary);
+            color: var(--blue-dark);
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            font-size: 28px;
+            font-weight: bold;
+            box-shadow: var(--shadow-yellow);
+        }
+        
+        .logo-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            font-weight: 700;
+        }
+        
+        .logo-text span {
+            color: var(--yellow-primary);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+        
+        nav a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            position: relative;
+            padding: 5px 0;
+        }
+        
+        nav a:hover {
+            color: var(--yellow-primary);
+        }
+        
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--yellow-primary);
+            transition: width 0.3s;
+        }
+        
+        nav a:hover::after {
+            width: 100%;
+        }
+        
+        .header-buttons {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+        
+        .whatsapp-btn, .ia-btn {
+            background-color: var(--yellow-primary);
+            color: var(--blue-dark);
+            padding: 14px 28px;
+            border-radius: 30px;
+            font-weight: 600;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+            box-shadow: var(--shadow-sm);
+            border: none;
+            cursor: pointer;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1rem;
+        }
+        
+        .ia-btn {
+            background-color: var(--blue-dark);
+            color: var(--yellow-primary);
+        }
+        
+        .whatsapp-btn:hover {
+            background-color: var(--yellow-light);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .ia-btn:hover {
+            background-color: #2A4A9C;
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 24px;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        
+        .mobile-menu-btn:hover {
+            transform: scale(1.1);
+        }
+        
+        /* Hero Section - Swiper */
+        .hero {
+            height: 100vh;
+            background-color: var(--blue-dark);
+            position: relative;
+            margin-top: 130px;
+        }
+        
+        .swiper {
+            width: 100%;
+            height: 100%;
+        }
+        
+        .swiper-slide {
+            position: relative;
+        }
+        
+        .swiper-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.6);
+        }
+        
+        .hero-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 10;
+            width: 90%;
+            max-width: 900px;
+        }
+        
+        .hero-content-inner {
+            text-align: center;
+            color: var(--white);
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
+            width: 100%;
+        }
+        
+        .hero-content-inner h1 {
+            font-size: 3.8rem;
+            margin-bottom: 25px;
+            line-height: 1.2;
+        }
+        
+        .hero-content-inner p {
+            font-size: 1.3rem;
+            margin-bottom: 40px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            font-weight: 300;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .btn-primary, .btn-secondary, .btn-ia {
+            padding: 16px 32px;
+            border-radius: 30px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.4s;
+            border: 2px solid var(--yellow-primary);
+            font-size: 1rem;
+            box-shadow: var(--shadow-md);
+            cursor: pointer;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .btn-primary {
+            background-color: var(--yellow-primary);
+            color: var(--blue-dark);
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--yellow-light);
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: var(--shadow-xl);
+        }
+        
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--white);
+        }
+        
+        .btn-secondary:hover {
+            background-color: rgba(255, 215, 0, 0.15);
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: var(--shadow-xl);
+        }
+        
+        .btn-ia {
+            background-color: var(--blue-dark);
+            color: var(--yellow-primary);
+            border-color: var(--blue-dark);
+        }
+        
+        .btn-ia:hover {
+            background-color: #2A4A9C;
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: var(--shadow-xl);
+        }
+        
+        /* Mensagens Personalizadas */
+        .personal-messages {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #f0f5ff 0%, #e0ebff 100%);
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 2.8rem;
+            color: var(--black);
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 4px;
+            background-color: var(--yellow-primary);
+            margin: 15px auto 0;
+            border-radius: 2px;
+        }
+        
+        .message-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .message-card {
+            background: white;
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: var(--shadow-lg);
+            border-left: 5px solid var(--blue-primary);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .message-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 80px;
+            height: 80px;
+            background: rgba(10, 77, 162, 0.1);
+            border-radius: 0 0 0 100%;
+        }
+        
+        .message-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-xl);
+        }
+        
+        .message-card i {
+            font-size: 2.2rem;
+            color: var(--blue-primary);
+            margin-bottom: 15px;
+        }
+        
+        .message-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            color: var(--dark-gray);
+        }
+        
+        .message-card p {
+            color: var(--medium-gray);
+            font-size: 0.95rem;
+        }
+        
+        /* Busca e Filtros */
+        .search-section {
+            padding: 80px 0;
+            background-color: var(--light-gray);
+        }
+        
+        .filter-container {
+            background-color: var(--white);
+            border-radius: 16px;
+            padding: 35px;
+            box-shadow: var(--shadow-xl);
+            border: 1px solid rgba(10, 77, 162, 0.1);
+        }
+        
+        .filter-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+            margin-bottom: 25px;
+        }
+        
+        .filter-group {
+            flex: 1;
+            min-width: 220px;
+        }
+        
+        .filter-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: var(--dark-gray);
+            font-size: 0.95rem;
+        }
+        
+        .filter-group select, .filter-group input {
+            width: 100%;
+            padding: 14px 18px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--white);
+            transition: all 0.3s;
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .filter-group select:focus, .filter-group input:focus {
+            outline: none;
+            border-color: var(--blue-primary);
+            box-shadow: 0 0 0 3px rgba(10, 77, 162, 0.2);
+        }
+        
+        .filter-checkboxes {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 12px;
+        }
+        
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background-color: #f9f9f9;
+            padding: 8px 15px;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+        
+        .checkbox-item:hover {
+            background-color: #f0f0f0;
+        }
+        
+        .checkbox-item input {
+            width: auto;
+            transform: scale(1.2);
+        }
+        
+        .search-btn {
+            background-color: var(--blue-primary);
+            color: var(--white);
+            border: none;
+            padding: 18px 35px;
+            border-radius: 10px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 25px auto 0;
+            transition: all 0.4s;
+            box-shadow: var(--shadow-md);
+            font-size: 1.05rem;
+        }
+        
+        .search-btn:hover {
+            background-color: var(--blue-dark);
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-xl);
+        }
+        
+        /* Listagem de Carros */
+        .cars-section {
+            padding: 80px 0;
+        }
+        
+        .cars-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 35px;
+            margin-top: 50px;
+        }
+        
+        .car-card {
+            background-color: var(--white);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            transition: all 0.4s;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            position: relative;
+        }
+        
+        .car-card:hover {
+            transform: translateY(-15px);
+            box-shadow: var(--shadow-xl);
+        }
+        
+        .car-image {
+            height: 240px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .car-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.7s;
+        }
+        
+        .car-card:hover .car-image img {
+            transform: scale(1.1);
+        }
+        
+        .car-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background-color: var(--yellow-primary);
+            color: var(--blue-dark);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.8rem;
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .car-info {
+            padding: 28px;
+        }
+        
+        .car-title {
+            font-size: 1.5rem;
+            margin-bottom: 12px;
+            color: var(--black);
+            line-height: 1.3;
+        }
+        
+        .car-details {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 20px;
+            color: var(--medium-gray);
+            font-size: 0.9rem;
+        }
+        
+        .car-details span {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        .car-price {
+            font-size: 1.7rem;
+            font-weight: 800;
+            color: var(--blue-primary);
+            margin-bottom: 25px;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+        }
+        
+        .car-buttons {
+            display: flex;
+            gap: 12px;
+        }
+        
+        .btn-details, .btn-whatsapp, .btn-reserve {
+            flex: 1;
+            padding: 14px 0;
+            border-radius: 10px;
+            font-weight: 600;
+            text-align: center;
+            text-decoration: none;
+            transition: all 0.3s;
+            font-size: 0.95rem;
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .btn-details {
+            background-color: var(--blue-dark);
+            color: var(--white);
+            border: 2px solid var(--blue-dark);
+        }
+        
+        .btn-details:hover {
+            background-color: var(--blue-primary);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .btn-whatsapp {
+            background-color: var(--yellow-primary);
+            color: var(--blue-dark);
+            border: 2px solid var(--yellow-primary);
+        }
+        
+        .btn-whatsapp:hover {
+            background-color: var(--yellow-light);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .btn-reserve {
+            background-color: var(--blue-primary);
+            color: white;
+            border: 2px solid var(--blue-primary);
+        }
+        
+        .btn-reserve:hover {
+            background-color: var(--blue-dark);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        /* Modal de Detalhes */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            z-index: 2000;
+            overflow-y: auto;
+            animation: modalFadeIn 0.3s;
+        }
+        
+        @keyframes modalFadeIn {
+            from {opacity: 0;}
+            to {opacity: 1;}
+        }
+        
+        .modal-content {
+            background-color: var(--white);
+            width: 95%;
+            max-width: 1100px;
+            margin: 50px auto;
+            border-radius: 16px;
+            overflow: hidden;
+            position: relative;
+            animation: modalSlideIn 0.4s;
+            box-shadow: var(--shadow-xl);
+        }
+        
+        @keyframes modalSlideIn {
+            from {opacity: 0; transform: translateY(-60px);}
+            to {opacity: 1; transform: translateY(0);}
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 25px;
+            right: 25px;
+            background-color: var(--blue-dark);
+            color: var(--white);
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 10;
+            font-size: 22px;
+            transition: all 0.3s;
+            box-shadow: var(--shadow-md);
+        }
+        
+        .close-modal:hover {
+            background-color: var(--yellow-primary);
+            color: var(--blue-dark);
+            transform: scale(1.1);
+        }
+        
+        .modal-gallery {
+            height: 450px;
+            background-color: var(--dark-gray);
+            position: relative;
+        }
+        
+        .modal-gallery img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .modal-info {
+            padding: 45px;
+        }
+        
+        .modal-title {
+            font-size: 2.3rem;
+            margin-bottom: 20px;
+            color: var(--black);
+            line-height: 1.2;
+        }
+        
+        .modal-specs {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 18px;
+            margin: 35px 0;
+        }
+        
+        .spec-item {
+            background-color: var(--light-gray);
+            padding: 18px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: all 0.3s;
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .spec-item:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .spec-item i {
+            color: var(--blue-primary);
+            font-size: 1.4rem;
+            width: 30px;
+        }
+        
+        .modal-price-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding: 25px;
+            background-color: #f0f5ff;
+            border-radius: 12px;
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .modal-price {
+            font-size: 2.3rem;
+            font-weight: 800;
+            color: var(--blue-primary);
+        }
+        
+        .modal-real-cost {
+            text-align: right;
+        }
+        
+        .real-cost-label {
+            font-size: 0.9rem;
+            color: var(--medium-gray);
+            margin-bottom: 5px;
+        }
+        
+        .real-cost-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--blue-dark);
+        }
+        
+        .modal-description {
+            font-size: 1.05rem;
+            line-height: 1.7;
+            margin-bottom: 35px;
+            color: var(--dark-gray);
+        }
+        
+        .modal-actions {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        /* Seção Financiamento */
+        .financing-section {
+            padding: 80px 0;
+            background-color: var(--light-gray);
+        }
+        
+        .financing-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 60px;
+            align-items: center;
+        }
+        
+        .calculator {
+            background-color: var(--white);
+            border-radius: 16px;
+            padding: 35px;
+            box-shadow: var(--shadow-xl);
+            border: 1px solid rgba(10, 77, 162, 0.1);
+        }
+        
+        .calculator h3 {
+            font-size: 2rem;
+            margin-bottom: 30px;
+            color: var(--black);
+        }
+        
+        .calculator-group {
+            margin-bottom: 25px;
+        }
+        
+        .calculator-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        
+        .calculator-group input, .calculator-group select {
+            width: 100%;
+            padding: 15px 18px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            font-family: 'Montserrat', sans-serif;
+            transition: all 0.3s;
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .calculator-group input:focus, .calculator-group select:focus {
+            outline: none;
+            border-color: var(--blue-primary);
+            box-shadow: 0 0 0 3px rgba(10, 77, 162, 0.2);
+        }
+        
+        .range-value {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 8px;
+            font-size: 0.9rem;
+            color: var(--medium-gray);
+        }
+        
+        .result {
+            background-color: var(--blue-dark);
+            color: var(--white);
+            padding: 30px;
+            border-radius: 12px;
+            margin-top: 35px;
+            text-align: center;
+            box-shadow: var(--shadow-md);
+        }
+        
+        .result h4 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+        }
+        
+        .monthly-payment {
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: var(--yellow-primary);
+            margin-bottom: 10px;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+        }
+        
+        .send-simulation {
+            background-color: var(--blue-primary);
+            color: var(--white);
+            border: none;
+            width: 100%;
+            padding: 18px;
+            border-radius: 10px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 25px;
+            transition: all 0.4s;
+            box-shadow: var(--shadow-md);
+            font-size: 1.05rem;
+        }
+        
+        .send-simulation:hover {
+            background-color: var(--blue-dark);
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-xl);
+        }
+        
+        /* Seção Diferenciais */
+        .features-section {
+            padding: 80px 0;
+            background-color: var(--white);
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 35px;
+            margin-top: 50px;
+        }
+        
+        .feature-card {
+            background-color: var(--light-gray);
+            border-radius: 16px;
+            padding: 35px 30px;
+            text-align: center;
+            transition: all 0.4s;
+            box-shadow: var(--shadow-md);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background-color: var(--blue-primary);
+        }
+        
+        .feature-card:hover {
+            background-color: var(--blue-primary);
+            color: var(--white);
+            transform: translateY(-15px);
+            box-shadow: var(--shadow-xl);
+        }
+        
+        .feature-card:hover i {
+            color: var(--yellow-primary);
+        }
+        
+        .feature-card i {
+            font-size: 3rem;
+            margin-bottom: 25px;
+            color: var(--blue-primary);
+            transition: all 0.4s;
+        }
+        
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+        
+        /* Seção Sobre */
+        .about-section {
+            padding: 80px 0;
+            background-color: var(--blue-dark);
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .about-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(8, 56, 114, 0.9) 0%, rgba(10, 77, 162, 0.9) 100%);
+        }
+        
+        .about-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 60px;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .about-content h2 {
+            font-size: 2.8rem;
+            margin-bottom: 30px;
+            color: var(--white);
+        }
+        
+        .about-image img {
+            width: 100%;
+            border-radius: 16px;
+            box-shadow: var(--shadow-xl);
+            transform: perspective(1000px) rotateY(-5deg);
+            transition: transform 0.5s;
+        }
+        
+        .about-image:hover img {
+            transform: perspective(1000px) rotateY(0deg);
+        }
+        
+        /* Mapa e Footer */
+        .map-section {
+            height: 450px;
+            background-color: var(--light-gray);
+        }
+        
+        footer {
+            background-color: var(--blue-dark);
+            color: var(--white);
+            padding: 80px 0 40px;
+            position: relative;
+        }
+        
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 50px;
+            margin-bottom: 50px;
+        }
+        
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 30px;
+            font-weight: 700;
+            margin-bottom: 25px;
+        }
+        
+        .footer-logo span {
+            color: var(--yellow-primary);
+        }
+        
+        .footer-links h3, .footer-contact h3, .footer-social h3 {
+            font-size: 1.4rem;
+            margin-bottom: 25px;
+            color: var(--white);
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-links h3::after, .footer-contact h3::after, .footer-social h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background-color: var(--yellow-primary);
+        }
+        
+        .footer-links ul {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-links a {
+            color: #ddd;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+        
+        .footer-links a:hover {
+            color: var(--yellow-primary);
+            transform: translateX(5px);
+        }
+        
+        .footer-contact p {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .footer-contact i {
+            color: var(--yellow-primary);
+            width: 25px;
+            font-size: 1.1rem;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .social-icon {
+            width: 45px;
+            height: 45px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            text-decoration: none;
+            transition: all 0.3s;
+            font-size: 1.2rem;
+        }
+        
+        .social-icon:hover {
+            background-color: var(--yellow-primary);
+            color: var(--blue-dark);
+            transform: translateY(-5px) scale(1.1);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #aaa;
+            font-size: 0.95rem;
+        }
+        
+        /* Botão WhatsApp Flutuante */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #25D366;
+            color: white;
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            box-shadow: var(--shadow-lg);
+            z-index: 1000;
+            text-decoration: none;
+            transition: all 0.4s;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+        
+        .whatsapp-float:hover {
+            background-color: #128C7E;
+            transform: scale(1.1);
+            animation: none;
+        }
+        
+        /* Social Proof */
+        .social-proof {
+            position: fixed;
+            bottom: 110px;
+            right: 30px;
+            background-color: white;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: var(--shadow-xl);
+            z-index: 999;
+            max-width: 250px;
+            animation: slideInRight 0.5s;
+            display: none;
+        }
+        
+        @keyframes slideInRight {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        .social-proof-content {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .social-proof-avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background-color: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: var(--blue-primary);
+        }
+        
+        .social-proof-text {
+            font-size: 0.9rem;
+        }
+        
+        .social-proof-name {
+            font-weight: 600;
+        }
+        
+        .social-proof-action {
+            color: var(--blue-primary);
+            font-weight: 600;
+        }
+        
+        .social-proof-close {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background: none;
+            border: none;
+            color: #999;
+            cursor: pointer;
+            font-size: 0.8rem;
+        }
+        
+        /* Test Drive Section */
+        .testdrive-section {
+            padding: 60px 0;
+            background-color: var(--light-gray);
+        }
+        
+        .testdrive-container {
+            background-color: var(--white);
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: var(--shadow-xl);
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            align-items: center;
+        }
+        
+        .testdrive-map {
+            height: 300px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+        }
+        
+        /* Avaliação de Usado */
+        .evaluation-section {
+            padding: 80px 0;
+            background-color: var(--white);
+        }
+        
+        .evaluation-container {
+            background-color: var(--light-gray);
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: var(--shadow-xl);
+        }
+        
+        .evaluation-form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+        
+        /* Timeline do Carro */
+        .timeline {
+            margin: 30px 0;
+            position: relative;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 20px;
+            width: 3px;
+            background-color: var(--yellow-primary);
+        }
+        
+        .timeline-item {
+            position: relative;
+            margin-bottom: 25px;
+            padding-left: 50px;
+        }
+        
+        .timeline-marker {
+            position: absolute;
+            left: 12px;
+            top: 0;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background-color: var(--yellow-primary);
+            border: 4px solid white;
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .timeline-content {
+            background-color: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: var(--shadow-sm);
+        }
+        
+        /* Modal IA Assistente */
+        .modal-ia {
+            background-color: rgba(0, 0, 0, 0.8);
+        }
+        
+        .modal-ia-content {
+            background-color: var(--white);
+            width: 95%;
+            max-width: 700px;
+            margin: 50px auto;
+            border-radius: 16px;
+            overflow: hidden;
+            position: relative;
+            animation: modalSlideIn 0.4s;
+            box-shadow: var(--shadow-xl);
+        }
+        
+        .modal-ia-header {
+            background-color: var(--blue-dark);
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+        
+        .modal-ia-header h2 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+        
+        .modal-ia-body {
+            padding: 35px;
+        }
+        
+        .ia-question {
+            margin-bottom: 30px;
+        }
+        
+        .ia-question h3 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: var(--dark-gray);
+        }
+        
+        .ia-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        
+        .ia-option {
+            background-color: var(--light-gray);
+            padding: 15px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            flex: 1;
+            min-width: 150px;
+            text-align: center;
+            font-weight: 500;
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .ia-option:hover {
+            background-color: #e0e0e0;
+            transform: translateY(-3px);
+        }
+        
+        .ia-option.selected {
+            background-color: var(--yellow-primary);
+            color: var(--blue-dark);
+            font-weight: 600;
+            box-shadow: var(--shadow-yellow);
+        }
+        
+        .ia-results {
+            display: none;
+            margin-top: 30px;
+            padding: 25px;
+            background-color: #f9f9f9;
+            border-radius: 12px;
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .ia-results h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--blue-dark);
+        }
+        
+        .ia-recommendation {
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.3s;
+        }
+        
+        .ia-recommendation:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .ia-progress {
+            height: 8px;
+            background-color: #e0e0e0;
+            border-radius: 4px;
+            margin: 30px 0;
+            overflow: hidden;
+        }
+        
+        .ia-progress-bar {
+            height: 100%;
+            background-color: var(--yellow-primary);
+            width: 0%;
+            transition: width 0.5s;
+        }
+        
+        .ia-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+        
+        /* Responsividade */
+        @media (max-width: 1200px) {
+            .hero-content-inner h1 {
+                font-size: 3.2rem;
+            }
+            
+            .modal-price {
+                font-size: 2rem;
+            }
+            
+            .logo-text {
+                font-size: 28px;
+            }
+        }
+        
+        @media (max-width: 992px) {
+            header {
+                height: 120px;
+            }
+            
+            .header-container {
+                height: 120px;
+                padding: 15px;
+            }
+            
+            .logo-icon {
+                width: 50px;
+                height: 50px;
+                font-size: 24px;
+            }
+            
+            .logo-text {
+                font-size: 24px;
+            }
+            
+            .hero {
+                margin-top: 120px;
+            }
+            
+            .hero-content-inner h1 {
+                font-size: 2.8rem;
+            }
+            
+            nav ul {
+                gap: 20px;
+            }
+            
+            nav a {
+                font-size: 1rem;
+            }
+            
+            .header-buttons {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .whatsapp-btn, .ia-btn {
+                padding: 12px 20px;
+                font-size: 0.9rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            header {
+                height: 100px;
+            }
+            
+            .header-container {
+                height: 100px;
+                padding: 10px;
+            }
+            
+            .logo-icon {
+                width: 45px;
+                height: 45px;
+                font-size: 22px;
+            }
+            
+            .logo-text {
+                font-size: 22px;
+            }
+            
+            .hero {
+                margin-top: 100px;
+            }
+            
+            .hero-content-inner h1 {
+                font-size: 2.3rem;
+            }
+            
+            .hero-content-inner p {
+                font-size: 1.1rem;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            nav {
+                position: fixed;
+                top: 100px;
+                left: -100%;
+                width: 100%;
+                background-color: rgba(10, 77, 162, 0.98);
+                padding: 25px;
+                transition: left 0.4s;
+                box-shadow: var(--shadow-lg);
+                backdrop-filter: blur(10px);
+                z-index: 999;
+                height: calc(100vh - 100px);
+                overflow-y: auto;
+            }
+            
+            nav.active {
+                left: 0;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                gap: 0;
+                height: auto;
+            }
+            
+            nav li {
+                border-bottom: 1px solid var(--blue-light);
+                width: 100%;
+            }
+            
+            nav a {
+                display: block;
+                padding: 20px 0;
+                font-size: 1.2rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn-primary, .btn-secondary, .btn-ia {
+                width: 100%;
+                max-width: 350px;
+                text-align: center;
+            }
+            
+            .modal-content {
+                width: 98%;
+                margin: 20px auto;
+            }
+            
+            .modal-info {
+                padding: 25px;
+            }
+            
+            .modal-price-section {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+            
+            .modal-actions {
+                flex-direction: column;
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .message-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            header {
+                height: 90px;
+            }
+            
+            .header-container {
+                height: 90px;
+            }
+            
+            .logo-icon {
+                width: 40px;
+                height: 40px;
+                font-size: 20px;
+            }
+            
+            .logo-text {
+                font-size: 20px;
+            }
+            
+            .hero {
+                margin-top: 90px;
+            }
+            
+            .hero-content-inner h1 {
+                font-size: 2rem;
+            }
+            
+            .section-title {
+                font-size: 2.2rem;
+            }
+            
+            .car-card {
+                max-width: 100%;
+            }
+            
+            .modal-gallery {
+                height: 280px;
+            }
+            
+            .whatsapp-float {
+                width: 60px;
+                height: 60px;
+                font-size: 28px;
+                bottom: 20px;
+                right: 20px;
+            }
+            
+            .whatsapp-btn, .ia-btn {
+                padding: 10px 16px;
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo" onclick="scrollToTop()">
+                <div class="logo-icon">TRW</div>
+                <div class="logo-text">TRW <span>Cars</span></div>
+            </div>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <nav id="mainNav">
+                <ul>
+                    <li><a href="#home">Início</a></li>
+                    <li><a href="#cars">Carros</a></li>
+                    <li><a href="#about">Sobre</a></li>
+                    <li><a href="#financing">Financiamento</a></li>
+                    <li><a href="#evaluation">Avaliação</a></li>
+                    <li><a href="#contact">Contato</a></li>
+                </ul>
+            </nav>
+            
+            <div class="header-buttons">
+                <button class="ia-btn" id="openIaModalBtn">
+                    <i class="fas fa-robot"></i> Assistente IA
+                </button>
+                <a href="https://wa.me/5511999999999?text=Olá,%20tenho%20interesse%20em%20carros%20da%20TRW%20Cars.%20Poderia%20me%20passar%20mais%20informações?" class="whatsapp-btn" target="_blank">
+                    <i class="fab fa-whatsapp"></i> WhatsApp
+                </a>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="swiper heroSwiper">
+            <div class="swiper-wrapper">
+                <div class="swiper-slide">
+                    <img src="https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" alt="Mercedes-Benz Classe S">
+                    <div class="hero-content">
+                        <div class="hero-content-inner" data-aos="fade-up">
+                            <h1>Carros Premium com Tecnologia IA</h1>
+                            <p>Concessionária especializada em carros de luxo com tecnologia de ponta. Encontre o carro perfeito para seu estilo com nosso assistente inteligente.</p>
+                            <div class="hero-buttons">
+                                <button class="btn-primary" id="heroIaBtn">
+                                    <i class="fas fa-robot"></i> Encontrar meu carro ideal
+                                </button>
+                                <a href="#cars" class="btn-secondary">Ver Estoque Completo</a>
+                                <a href="#financing" class="btn-ia">
+                                    <i class="fas fa-calculator"></i> Simular Financiamento
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-slide">
+                    <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" alt="Porsche 911">
+                    <div class="hero-content">
+                        <div class="hero-content-inner" data-aos="fade-up">
+                            <h1>Veja o Custo Real Mensal</h1>
+                            <p>Transparência total: cada carro mostra o custo mensal real incluindo IPVA, seguro, manutenção e consumo.</p>
+                            <div class="hero-buttons">
+                                <button class="btn-primary" id="heroIaBtn2">
+                                    <i class="fas fa-robot"></i> Encontrar meu carro ideal
+                                </button>
+                                <a href="#cars" class="btn-secondary">Ver Estoque Completo</a>
+                                <a href="#financing" class="btn-ia">
+                                    <i class="fas fa-calculator"></i> Simular Financiamento
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-slide">
+                    <img src="https://images.unsplash.com/photo-1553440569-bcc63803a83d?ixlib=rb-4.0.3&auto=format&fit=crop&w=2025&q=80" alt="Audi R8">
+                    <div class="hero-content">
+                        <div class="hero-content-inner" data-aos="fade-up">
+                            <h1>Reserva Online por 48h</h1>
+                            <p>Garanta seu carro preferido com nossa reserva exclusiva. Pague um sinal simbólico e reserve por 48 horas.</p>
+                            <div class="hero-buttons">
+                                <button class="btn-primary" id="heroIaBtn3">
+                                    <i class="fas fa-robot"></i> Encontrar meu carro ideal
+                                </button>
+                                <a href="#cars" class="btn-secondary">Ver Estoque Completo</a>
+                                <a href="#financing" class="btn-ia">
+                                    <i class="fas fa-calculator"></i> Simular Financiamento
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="swiper-pagination"></div>
+            <div class="swiper-button-next"></div>
+            <div class="swiper-button-prev"></div>
+        </div>
+    </section>
+    
+    <!-- Mensagens Personalizadas -->
+    <section class="personal-messages">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Vantagens Exclusivas</h2>
+            <div class="message-cards">
+                <div class="message-card" data-aos="fade-up">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>Garantia de 24 Meses</h3>
+                    <p>Todos os nossos carros possuem garantia completa de 24 meses contra defeitos de fabricação. Dirija com total segurança e tranquilidade.</p>
+                </div>
+                <div class="message-card" data-aos="fade-up" data-aos-delay="100">
+                    <i class="fas fa-history"></i>
+                    <h3>Histórico Completo</h3>
+                    <p>Transparência total: cada carro possui um histórico detalhado de todas as manutenções e procedências. Nada de surpresas desagradáveis.</p>
+                </div>
+                <div class="message-card" data-aos="fade-up" data-aos-delay="200">
+                    <i class="fas fa-bolt"></i>
+                    <h3>Entrega Rápida</h3>
+                    <p>Processo ágil e descomplicado. Após a aprovação do financiamento, seu carro estará pronto para entrega em até 72 horas.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Busca e Filtros -->
+    <section class="search-section" id="search">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Encontre seu carro ideal</h2>
+            <div class="filter-container" data-aos="fade-up">
+                <div class="filter-row">
+                    <div class="filter-group">
+                        <label for="brand">Marca</label>
+                        <select id="brand">
+                            <option value="">Todas as marcas</option>
+                            <option value="mercedes">Mercedes-Benz</option>
+                            <option value="bmw">BMW</option>
+                            <option value="audi">Audi</option>
+                            <option value="porsche">Porsche</option>
+                            <option value="landrover">Land Rover</option>
+                            <option value="tesla">Tesla</option>
+                            <option value="jaguar">Jaguar</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label for="year">Ano</label>
+                        <select id="year">
+                            <option value="">Todos os anos</option>
+                            <option value="2023">2023</option>
+                            <option value="2022">2022</option>
+                            <option value="2021">2021</option>
+                            <option value="2020">2020</option>
+                            <option value="2019">2019</option>
+                            <option value="2018">2018</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label for="price">Faixa de Preço</label>
+                        <select id="price">
+                            <option value="">Qualquer preço</option>
+                            <option value="300000">Até R$ 300.000</option>
+                            <option value="500000">Até R$ 500.000</option>
+                            <option value="800000">Até R$ 800.000</option>
+                            <option value="1000000">Acima de R$ 1.000.000</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="filter-row">
+                    <label>Combustível</label>
+                    <div class="filter-checkboxes">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="fuel-gas" value="gasolina">
+                            <label for="fuel-gas">Gasolina</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="fuel-diesel" value="diesel">
+                            <label for="fuel-diesel">Diesel</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="fuel-hybrid" value="hibrido">
+                            <label for="fuel-hybrid">Híbrido</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="fuel-electric" value="eletrico">
+                            <label for="fuel-electric">Elétrico</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="filter-row">
+                    <label>Câmbio</label>
+                    <div class="filter-checkboxes">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="trans-auto" value="automatico">
+                            <label for="trans-auto">Automático</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="trans-manual" value="manual">
+                            <label for="trans-manual">Manual</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="filter-row">
+                    <div class="filter-group">
+                        <label for="search">Buscar por nome</label>
+                        <input type="text" id="searchInput" placeholder="Ex: BMW X5, Mercedes Classe C...">
+                    </div>
+                </div>
+                
+                <button class="search-btn" id="applyFilters">
+                    <i class="fas fa-search"></i> Buscar Carros
+                </button>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Listagem de Carros -->
+    <section class="cars-section" id="cars">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Carros em Destaque</h2>
+            <div class="cars-grid" id="carsGrid">
+                <!-- Os carros serão carregados via JavaScript -->
+            </div>
+        </div>
+    </section>
+    
+    <!-- Modal de Detalhes do Carro -->
+    <div class="modal" id="carModal">
+        <div class="modal-content">
+            <div class="close-modal" id="closeModal">&times;</div>
+            <div class="modal-gallery">
+                <img id="modalImage" src="" alt="Carro">
+            </div>
+            <div class="modal-info">
+                <h2 class="modal-title" id="modalTitle">Nome do Carro</h2>
+                
+                <!-- Linha do tempo do carro -->
+                <div class="timeline" id="carTimeline">
+                    <h3>Histórico do Carro</h3>
+                    <!-- Será preenchido via JavaScript -->
+                </div>
+                
+                <div class="modal-specs" id="modalSpecs">
+                    <!-- As especificações serão carregadas via JavaScript -->
+                </div>
+                
+                <div class="modal-price-section">
+                    <div>
+                        <div class="modal-price" id="modalPrice">R$ 0,00</div>
+                        <div style="font-size: 0.9rem; color: var(--medium-gray);">Preço à vista</div>
+                    </div>
+                    <div class="modal-real-cost">
+                        <div class="real-cost-label">Custo Operacional Mensal*</div>
+                        <div class="real-cost-value" id="realCostValue">R$ 0,00</div>
+                        <div style="font-size: 0.8rem; color: var(--medium-gray);">*Inclui IPVA, seguro, consumo e manutenção</div>
+                    </div>
+                </div>
+                
+                <div class="modal-description" id="modalDescription">Descrição do carro.</div>
+                
+                <div class="modal-actions">
+                    <a href="#" class="btn-details" id="modalWhatsApp">
+                        <i class="fab fa-whatsapp"></i> Consultar no WhatsApp
+                    </a>
+                    <a href="#financing" class="btn-whatsapp" id="modalFinancing">
+                        <i class="fas fa-calculator"></i> Simular Financiamento
+                    </a>
+                    <button class="btn-reserve" id="modalReserve">
+                        <i class="fas fa-lock"></i> Reservar por 48h
+                    </button>
+                </div>
+                
+                <!-- Garantia Digital -->
+                <div style="margin-top: 30px; padding: 20px; background-color: #f0f5ff; border-radius: 10px; border-left: 5px solid var(--blue-dark);">
+                    <h4 style="color: var(--blue-dark); margin-bottom: 10px;">
+                        <i class="fas fa-shield-alt"></i> Garantia Digital TRW Cars
+                    </h4>
+                    <p style="margin-bottom: 10px;">Este carro possui garantia de 24 meses ou 50.000 km (o que ocorrer primeiro) contra defeitos de fabricação.</p>
+                    <div style="display: flex; justify-content: space-between; font-size: 0.9rem;">
+                        <span><strong>Validade:</strong> 24 meses</span>
+                        <span><strong>Cobertura:</strong> Motor, câmbio e sistema elétrico</span>
+                        <button style="background: none; border: none; color: var(--blue-dark); cursor: pointer; font-weight: 600;">
+                            Ver detalhes da garantia
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal IA Assistente -->
+    <div class="modal modal-ia" id="iaModal">
+        <div class="modal-ia-content">
+            <div class="modal-ia-header">
+                <h2><i class="fas fa-robot"></i> Assistente de Escolha de Carro</h2>
+                <p>Responda algumas perguntas e encontraremos o carro ideal para seu estilo de vida</p>
+            </div>
+            <div class="modal-ia-body">
+                <div class="ia-progress">
+                    <div class="ia-progress-bar" id="iaProgressBar"></div>
+                </div>
+                
+                <div id="iaQuestions">
+                    <!-- As perguntas serão carregadas via JavaScript -->
+                </div>
+                
+                <div class="ia-results" id="iaResults">
+                    <!-- Resultados serão carregados via JavaScript -->
+                </div>
+                
+                <div class="ia-buttons">
+                    <button class="btn-secondary" id="iaPrevBtn" style="display: none;">
+                        <i class="fas fa-arrow-left"></i> Anterior
+                    </button>
+                    <button class="btn-primary" id="iaNextBtn">
+                        Próxima pergunta <i class="fas fa-arrow-right"></i>
+                    </button>
+                    <button class="btn-ia" id="iaFinishBtn" style="display: none;">
+                        <i class="fas fa-car"></i> Ver carros recomendados
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Financiamento -->
+    <section class="financing-section" id="financing">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Financiamento Facilitado</h2>
+            <div class="financing-container" data-aos="fade-up">
+                <div class="calculator">
+                    <h3>Simule seu financiamento</h3>
+                    <div class="calculator-group">
+                        <label for="carValue">Valor do carro (R$)</label>
+                        <input type="number" id="carValue" placeholder="Ex: 250000" value="250000">
+                    </div>
+                    
+                    <div class="calculator-group">
+                        <label for="entryValue">Entrada (R$)</label>
+                        <input type="range" id="entryRange" min="0" max="250000" step="10000" value="50000">
+                        <div class="range-value">
+                            <span>R$ 0</span>
+                            <span id="entryValueDisplay">R$ 50.000</span>
+                            <span>R$ 250.000</span>
+                        </div>
+                    </div>
+                    
+                    <div class="calculator-group">
+                        <label for="installments">Parcelas</label>
+                        <select id="installments">
+                            <option value="12">12x</option>
+                            <option value="24">24x</option>
+                            <option value="36" selected>36x</option>
+                            <option value="48">48x</option>
+                            <option value="60">60x</option>
+                        </select>
+                    </div>
+                    
+                    <div class="result">
+                        <h4>Valor da parcela aproximada</h4>
+                        <div class="monthly-payment" id="monthlyPayment">R$ 0,00</div>
+                        <p>*Sujeito à análise de crédito</p>
+                    </div>
+                    
+                    <button class="send-simulation" id="sendSimulation">
+                        <i class="fab fa-whatsapp"></i> Enviar simulação pelo WhatsApp
+                    </button>
+                </div>
+                
+                <div>
+                    <h3 style="font-size: 2rem; margin-bottom: 20px;">Condições Exclusivas</h3>
+                    <p style="margin-bottom: 20px; font-size: 1.1rem;">Oferecemos as melhores condições de financiamento para carros, com taxas especiais para clientes TRW Cars.</p>
+                    <ul style="list-style: none; padding-left: 0;">
+                        <li style="margin-bottom: 18px; display: flex; align-items: flex-start; gap: 12px;">
+                            <i class="fas fa-check-circle" style="color: var(--yellow-primary); font-size: 1.2rem; margin-top: 3px;"></i>
+                            <span><strong>Taxas reduzidas</strong> para todas as marcas</span>
+                        </li>
+                        <li style="margin-bottom: 18px; display: flex; align-items: flex-start; gap: 12px;">
+                            <i class="fas fa-check-circle" style="color: var(--yellow-primary); font-size: 1.2rem; margin-top: 3px;"></i>
+                            <span><strong>Aceitamos seu carro na troca</strong> com avaliação online</span>
+                        </li>
+                        <li style="margin-bottom: 18px; display: flex; align-items: flex-start; gap: 12px;">
+                            <i class="fas fa-check-circle" style="color: var(--yellow-primary); font-size: 1.2rem; margin-top: 3px;"></i>
+                            <span><strong>Liberação de crédito</strong> em até 72h</span>
+                        </li>
+                        <li style="margin-bottom: 18px; display: flex; align-items: flex-start; gap: 12px;">
+                            <i class="fas fa-check-circle" style="color: var(--yellow-primary); font-size: 1.2rem; margin-top: 3px;"></i>
+                            <span><strong>Atendimento personalizado</strong> para empresas</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Avaliação de Usado -->
+    <section class="evaluation-section" id="evaluation">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Avaliação Instantânea do Seu Carro</h2>
+            <div class="evaluation-container" data-aos="fade-up">
+                <p style="margin-bottom: 25px; font-size: 1.1rem;">Informe os dados do seu carro atual e receba uma estimativa de valor para troca. Em seguida, enviaremos a avaliação oficial pelo WhatsApp.</p>
+                
+                <div class="evaluation-form">
+                    <div class="filter-group">
+                        <label for="evalBrand">Marca do seu carro</label>
+                        <select id="evalBrand">
+                            <option value="">Selecione a marca</option>
+                            <option value="mercedes">Mercedes-Benz</option>
+                            <option value="bmw">BMW</option>
+                            <option value="audi">Audi</option>
+                            <option value="porsche">Porsche</option>
+                            <option value="landrover">Land Rover</option>
+                            <option value="tesla">Tesla</option>
+                            <option value="jaguar">Jaguar</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label for="evalModel">Modelo</label>
+                        <input type="text" id="evalModel" placeholder="Ex: X5, Classe C, Cayenne...">
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label for="evalYear">Ano</label>
+                        <select id="evalYear">
+                            <option value="">Selecione o ano</option>
+                            <option value="2023">2023</option>
+                            <option value="2022">2022</option>
+                            <option value="2021">2021</option>
+                            <option value="2020">2020</option>
+                            <option value="2019">2019</option>
+                            <option value="2018">2018</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label for="evalKm">Quilometragem</label>
+                        <input type="number" id="evalKm" placeholder="Ex: 45000">
+                    </div>
+                </div>
+                
+                <div class="result" style="margin-top: 20px;">
+                    <h4>Faixa de valor estimada</h4>
+                    <div class="monthly-payment" id="evalValue">R$ 0,00</div>
+                    <p>*Valor sujeito à avaliação presencial</p>
+                </div>
+                
+                <button class="send-simulation" id="sendEvaluation" style="margin-top: 25px;">
+                    <i class="fab fa-whatsapp"></i> Receber avaliação oficial no WhatsApp
+                </button>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Test Drive Inteligente -->
+    <section class="testdrive-section" id="testdrive">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Agende seu Test Drive</h2>
+            <div class="testdrive-container" data-aos="fade-up">
+                <div>
+                    <h3 style="font-size: 2rem; margin-bottom: 20px;">Test Drive Inteligente</h3>
+                    <p style="margin-bottom: 20px; font-size: 1.1rem;">Agende um test drive no conforto da sua empresa ou residência. Escolha o carro, o horário e o local de sua preferência.</p>
+                    
+                    <div class="filter-group" style="margin-bottom: 20px;">
+                        <label for="testDriveCar">Escolha o carro para test drive</label>
+                        <select id="testDriveCar">
+                            <option value="">Selecione um carro</option>
+                            <option value="mercedes-classe-s">Mercedes-Benz Classe S</option>
+                            <option value="bmw-x5">BMW X5 M Competition</option>
+                            <option value="porsche-911">Porsche 911 Carrera S</option>
+                            <option value="audi-rs6">Audi RS6 Avant</option>
+                            <option value="landrover-defender">Land Rover Defender 110</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group" style="margin-bottom: 20px;">
+                        <label for="testDriveDate">Data preferencial</label>
+                        <input type="date" id="testDriveDate">
+                    </div>
+                    
+                    <div class="filter-group" style="margin-bottom: 20px;">
+                        <label for="testDriveTime">Horário preferencial</label>
+                        <select id="testDriveTime">
+                            <option value="09:00">09:00 - 10:00</option>
+                            <option value="10:00">10:00 - 11:00</option>
+                            <option value="11:00">11:00 - 12:00</option>
+                            <option value="14:00">14:00 - 15:00</option>
+                            <option value="15:00">15:00 - 16:00</option>
+                            <option value="16:00">16:00 - 17:00</option>
+                        </select>
+                    </div>
+                    
+                    <button class="send-simulation" id="scheduleTestDrive">
+                        <i class="fas fa-calendar-check"></i> Agendar Test Drive
+                    </button>
+                </div>
+                
+                <div class="testdrive-map">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3657.1975860268817!2d-46.65219368502223!3d-23.561348884682944!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94ce59c8da0aa315%3A0xd59f9431f2c9776a!2sAv.%20Paulista%2C%20S%C3%A3o%20Paulo%20-%20SP!5e0!3m2!1spt-BR!2sbr!4v1625687498123!5m2!1spt-BR!2sbr" 
+                        width="100%" 
+                        height="100%" 
+                        style="border:0;" 
+                        allowfullscreen="" 
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Diferenciais / Valor Agregado -->
+    <section class="features-section">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Por que escolher a TRW Cars?</h2>
+            <div class="features-grid" data-aos="fade-up">
+                <div class="feature-card">
+                    <i class="fas fa-robot"></i>
+                    <h3>Assistente IA</h3>
+                    <p>Encontre o carro perfeito para seu estilo de vida com nossa inteligência artificial.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>Custo Operacional Real</h3>
+                    <p>Transparência total: veja o custo mensal real de cada carro.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-history"></i>
+                    <h3>Histórico Completo</h3>
+                    <p>Timeline interativa com todo o histórico de manutenção e procedência.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-lock"></i>
+                    <h3>Reserva por 48h</h3>
+                    <p>Reserve seu carro preferido com um sinal simbólico por 48 horas.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>Garantia Digital</h3>
+                    <p>Garantia de 24 meses com cobertura completa e documentação online.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-bolt"></i>
+                    <h3>Avaliação Instantânea</h3>
+                    <p>Receba a avaliação do seu usado em minutos pelo WhatsApp.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Sobre a Concessionária -->
+    <section class="about-section" id="about">
+        <div class="container">
+            <div class="about-container" data-aos="fade-up">
+                <div class="about-content">
+                    <h2>Sobre a TRW Cars</h2>
+                    <p>Há mais de 15 anos no mercado de carros premium, a TRW Cars se consolidou como referência em veículos de luxo, oferecendo aos seus clientes uma experiência única de compra.</p>
+                    <p>Somos pioneiros na implementação de tecnologia no setor automotivo, com integrações inteligentes que transformam a experiência de compra de um veículo.</p>
+                    <p>Nossa missão é conectar pessoas a seus carros dos sonhos, com transparência, segurança e excelência no atendimento.</p>
+                    <div style="margin-top: 30px;">
+                        <a href="#contact" class="btn-primary" style="display: inline-block; margin-right: 15px;">Entre em Contato</a>
+                        <button class="btn-secondary" id="aboutIaBtn">
+                            <i class="fas fa-robot"></i> Falar com Assistente IA
+                        </button>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1493238792000-8113da705763?ixlib=rb-4.0.3&auto=format&fit=crop&w=1964&q=80" alt="Concessionária TRW Cars">
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Mapa -->
+    <section class="map-section" id="contact">
+        <iframe 
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3657.1975860268817!2d-46.65219368502223!3d-23.561348884682944!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94ce59c8da0aa315%3A0xd59f9431f2c9776a!2sAv.%20Paulista%2C%20S%C3%A3o%20Paulo%20-%20SP!5e0!3m2!1spt-BR!2sbr!4v1625687498123!5m2!1spt-BR!2sbr" 
+            width="100%" 
+            height="100%" 
+            style="border:0;" 
+            allowfullscreen="" 
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div>
+                    <div class="footer-logo">TRW <span>Cars</span></div>
+                    <p>Tradição e excelência em carros de luxo. Seu carro dos sonhos está aqui.</p>
+                    <p style="margin-top: 15px; font-size: 0.9rem; color: #aaa;">Concessionária premium com tecnologia de ponta e atendimento personalizado.</p>
+                </div>
+                
+                <div class="footer-links">
+                    <h3>Links Rápidos</h3>
+                    <ul>
+                        <li><a href="#home">Início</a></li>
+                        <li><a href="#cars">Carros</a></li>
+                        <li><a href="#about">Sobre</a></li>
+                        <li><a href="#financing">Financiamento</a></li>
+                        <li><a href="#evaluation">Avaliação de Usado</a></li>
+                        <li><a href="#testdrive">Test Drive</a></li>
+                        <li><a href="#contact">Contato</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-contact">
+                    <h3>Contato</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> Av. Paulista, 1000 - São Paulo, SP</p>
+                    <p><i class="fas fa-phone"></i> (11) 99999-9999</p>
+                    <p><i class="fas fa-envelope"></i> contato@trwcars.com.br</p>
+                    <p><i class="fas fa-clock"></i> Seg - Sex: 08h às 18h | Sáb: 08h às 12h</p>
+                </div>
+                
+                <div class="footer-social">
+                    <h3>Redes Sociais</h3>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                    <div style="margin-top: 25px;">
+                        <h4 style="font-size: 1.1rem; margin-bottom: 10px;">Integrações Exclusivas</h4>
+                        <div style="font-size: 0.9rem; color: #ddd;">
+                            <p>✓ Assistente IA de escolha</p>
+                            <p>✓ Custo operacional real</p>
+                            <p>✓ Reserva online por 48h</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 TRW Cars. Todos os direitos reservados.</p>
+                <p>Desenvolvido com tecnologia de ponta para melhor experiência.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Botão WhatsApp Flutuante -->
+    <a href="https://wa.me/5511999999999?text=Olá,%20tenho%20interesse%20em%20carros%20da%20TRW%20Cars.%20Poderia%20me%20passar%20mais%20informações?" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+    
+    <!-- Social Proof Flutuante -->
+    <div class="social-proof" id="socialProof">
+        <button class="social-proof-close" id="closeSocialProof">&times;</button>
+        <div class="social-proof-content">
+            <div class="social-proof-avatar">MC</div>
+            <div class="social-proof-text">
+                <div class="social-proof-name">Maria Clara</div>
+                <div>acabou de reservar um <span class="social-proof-action">BMW X5 2022</span></div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <script>
+        // Inicializar AOS (Animate On Scroll)
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100
+        });
+        
+        // Função para rolar para o topo
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+        
+        // Menu Mobile
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mainNav = document.getElementById('mainNav');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mainNav.classList.toggle('active');
+            mobileMenuBtn.innerHTML = mainNav.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+        
+        // Fechar menu ao clicar em um link
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', () => {
+                mainNav.classList.remove('active');
+                mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+            });
+        });
+        
+        // Swiper Hero Slider
+        const swiper = new Swiper('.heroSwiper', {
+            loop: true,
+            autoplay: {
+                delay: 6000,
+                disableOnInteraction: false,
+            },
+            pagination: {
+                el: '.swiper-pagination',
+                clickable: true,
+                dynamicBullets: true,
+            },
+            navigation: {
+                nextEl: '.swiper-button-next',
+                prevEl: '.swiper-button-prev',
+            },
+            effect: 'fade',
+            fadeEffect: {
+                crossFade: true
+            },
+        });
+        
+        // Dados dos carros
+        const carsData = [
+            {
+                id: 1,
+                name: "Mercedes-Benz Classe S 2022",
+                year: "2022",
+                mileage: "12.000 km",
+                price: 850000,
+                image: "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80",
+                fuel: "Gasolina",
+                transmission: "Automático",
+                engine: "3.0 V6 Turbo",
+                color: "Preto",
+                doors: "4",
+                description: "O Mercedes-Benz Classe S 2022 é o epítome do luxo e tecnologia automotiva. Com interior em couro nobuck, sistema de entretenimento Burmester de alta fidelidade e assistência de condução autônoma nível 2. Inclui pacote AMG Line com detalhes esportivos e rodas de 20 polegadas.",
+                brand: "mercedes",
+                monthlyCost: 3800,
+                history: [
+                    { date: "Jan 2022", event: "Carro adquirido novo na concessionária" },
+                    { date: "Jun 2022", event: "Primeira revisão realizada" },
+                    { date: "Dez 2022", event: "Segunda revisão realizada" },
+                    { date: "Mar 2023", event: "Troca de pneus" },
+                    { date: "Ago 2023", event: "Vendido para segundo proprietário" }
+                ]
+            },
+            {
+                id: 2,
+                name: "BMW X5 M Competition 2021",
+                year: "2021",
+                mileage: "18.500 km",
+                price: 720000,
+                image: "https://images.unsplash.com/photo-1555212697-194d092e3b8f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2067&q=80",
+                fuel: "Gasolina",
+                transmission: "Automático",
+                engine: "4.4 V8 Twin-Turbo",
+                color: "Azul",
+                doors: "4",
+                description: "SUV de alta performance que combina luxo, conforto e potência extrema. Com 625 cv, acelera de 0 a 100 km/h em apenas 3.8 segundos. Inclui pacote Executive com teto solar panorâmico, sistema de som Bowers & Wilkins e assentos de couro Merino.",
+                brand: "bmw",
+                monthlyCost: 3500,
+                history: [
+                    { date: "Mar 2021", event: "Carro importado novo" },
+                    { date: "Set 2021", event: "Primeira revisão realizada" },
+                    { date: "Mar 2022", event: "Segunda revisão realizada" },
+                    { date: "Set 2022", event: "Terceira revisão realizada" },
+                    { date: "Jun 2023", event: "Vendido para atual proprietário" }
+                ]
+            },
+            {
+                id: 3,
+                name: "Porsche 911 Carrera S 2023",
+                year: "2023",
+                mileage: "3.200 km",
+                price: 950000,
+                image: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80",
+                fuel: "Gasolina",
+                transmission: "Automático PDK",
+                engine: "3.0 Flat-6 Twin-Turbo",
+                color: "Vermelho",
+                doors: "2",
+                description: "Ícone dos esportivos, o Porsche 911 Carrera S 2023 oferece desempenho excepcional com conforto diário. Tração traseira e chassis perfeitamente calibrado para dirigibilidade precisa. Inclui pacote Sport Chrono, sistema de escape esportivo e rodas de liga leve de 20 polegadas.",
+                brand: "porsche",
+                monthlyCost: 4200,
+                history: [
+                    { date: "Jan 2023", event: "Carro adquirido novo na concessionária" },
+                    { date: "Abr 2023", event: "Primeira revisão realizada" },
+                    { date: "Out 2023", event: "Carro disponível para venda" }
+                ]
+            },
+            {
+                id: 4,
+                name: "Audi RS6 Avant 2022",
+                year: "2022",
+                mileage: "15.000 km",
+                price: 820000,
+                image: "https://images.unsplash.com/photo-1553440569-bcc63803a83d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2025&q=80",
+                fuel: "Gasolina",
+                transmission: "Automático",
+                engine: "4.0 V8 Twin-Turbo",
+                color: "Cinza",
+                doors: "5",
+                description: "Perua de alta performance que combina espaço familiar com potência de supercarro. 600 cv e tração integral Quattro para performance em qualquer condição. Inclui pacote Dynamic com suspensão a ar adaptativa, diferencial traseiro esportivo e sistema de som Bang & Olufsen 3D.",
+                brand: "audi",
+                monthlyCost: 3800,
+                history: [
+                    { date: "Abr 2022", event: "Carro importado novo" },
+                    { date: "Out 2022", event: "Primeira revisão realizada" },
+                    { date: "Abr 2023", event: "Segunda revisão realizada" },
+                    { date: "Set 2023", event: "Vendido para atual proprietário" }
+                ]
+            },
+            {
+                id: 5,
+                name: "Land Rover Defender 110 2023",
+                year: "2023",
+                mileage: "8.500 km",
+                price: 680000,
+                image: "https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80",
+                fuel: "Diesel",
+                transmission: "Automático",
+                engine: "3.0 Diesel Mild Hybrid",
+                color: "Branco",
+                doors: "5",
+                description: "O Defender 110 combina capacidade off-road lendária com luxo contemporâneo. Interior premium com tecnologia de última geração para aventuras em qualquer terreno. Inclui pacote Explorer com tanque de combustível auxiliar, escada no porta-malas e rack de teto.",
+                brand: "landrover",
+                monthlyCost: 3200,
+                history: [
+                    { date: "Fev 2023", event: "Carro adquirido novo na concessionária" },
+                    { date: "Ago 2023", event: "Primeira revisão realizada" },
+                    { date: "Out 2023", event: "Carro disponível para venda" }
+                ]
+            },
+            {
+                id: 6,
+                name: "Tesla Model S Plaid 2023",
+                year: "2023",
+                mileage: "5.800 km",
+                price: 920000,
+                image: "https://images.unsplash.com/photo-1560958089-b8a1929cea89?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2071&q=80",
+                fuel: "Elétrico",
+                transmission: "Automático",
+                engine: "Tri-motor",
+                color: "Branco",
+                doors: "4",
+                description: "Sedã elétrico mais rápido do mundo, com aceleração de 0 a 100 km/h em 1.99 segundos. Autonomia de 637 km e interior minimalista com tela central de 17 polegadas. Inclui piloto automático completo, sistema de som de 22 alto-falantes e teto de vidro panorâmico.",
+                brand: "tesla",
+                monthlyCost: 2800,
+                history: [
+                    { date: "Mar 2023", event: "Carro adquirido novo" },
+                    { date: "Set 2023", event: "Atualização de software realizada" },
+                    { date: "Nov 2023", event: "Carro disponível para venda" }
+                ]
+            }
+        ];
+        
+        // Elementos do DOM
+        const carsGrid = document.getElementById('carsGrid');
+        const carModal = document.getElementById('carModal');
+        const closeModal = document.getElementById('closeModal');
+        const modalImage = document.getElementById('modalImage');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalSpecs = document.getElementById('modalSpecs');
+        const modalPrice = document.getElementById('modalPrice');
+        const modalDescription = document.getElementById('modalDescription');
+        const modalWhatsApp = document.getElementById('modalWhatsApp');
+        const modalFinancing = document.getElementById('modalFinancing');
+        const modalReserve = document.getElementById('modalReserve');
+        const realCostValue = document.getElementById('realCostValue');
+        const carTimeline = document.getElementById('carTimeline');
+        
+        // Modal IA
+        const iaModal = document.getElementById('iaModal');
+        const openIaModalBtn = document.getElementById('openIaModalBtn');
+        const heroIaBtn = document.getElementById('heroIaBtn');
+        const heroIaBtn2 = document.getElementById('heroIaBtn2');
+        const heroIaBtn3 = document.getElementById('heroIaBtn3');
+        const aboutIaBtn = document.getElementById('aboutIaBtn');
+        const iaQuestions = document.getElementById('iaQuestions');
+        const iaResults = document.getElementById('iaResults');
+        const iaProgressBar = document.getElementById('iaProgressBar');
+        const iaPrevBtn = document.getElementById('iaPrevBtn');
+        const iaNextBtn = document.getElementById('iaNextBtn');
+        const iaFinishBtn = document.getElementById('iaFinishBtn');
+        
+        // Social Proof
+        const socialProof = document.getElementById('socialProof');
+        const closeSocialProof = document.getElementById('closeSocialProof');
+        
+        // Função para formatar preço em reais
+        function formatPrice(price) {
+            return new Intl.NumberFormat('pt-BR', {
+                style: 'currency',
+                currency: 'BRL'
+            }).format(price);
+        }
+        
+        // Função para renderizar os carros
+        function renderCars(cars = carsData) {
+            carsGrid.innerHTML = '';
+            
+            if (cars.length === 0) {
+                carsGrid.innerHTML = `
+                    <div style="grid-column: 1/-1; text-align: center; padding: 60px 20px;">
+                        <i class="fas fa-car" style="font-size: 4rem; color: var(--blue-primary); margin-bottom: 20px;"></i>
+                        <h3 style="font-size: 1.8rem; margin-bottom: 15px;">Nenhum carro encontrado</h3>
+                        <p>Tente ajustar os filtros ou buscar por outro termo.</p>
+                        <button class="btn-primary" id="resetFilters" style="margin-top: 25px; padding: 12px 30px;">
+                            <i class="fas fa-redo"></i> Limpar Filtros
+                        </button>
+                    </div>
+                `;
+                
+                document.getElementById('resetFilters').addEventListener('click', () => {
+                    // Resetar filtros
+                    document.getElementById('brand').value = '';
+                    document.getElementById('year').value = '';
+                    document.getElementById('price').value = '';
+                    document.getElementById('searchInput').value = '';
+                    
+                    // Desmarcar checkboxes
+                    document.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+                        checkbox.checked = false;
+                    });
+                    
+                    // Renderizar todos os carros
+                    renderCars(carsData);
+                });
+                
+                return;
+            }
+            
+            cars.forEach(car => {
+                const carCard = document.createElement('div');
+                carCard.className = 'car-card';
+                carCard.setAttribute('data-aos', 'fade-up');
+                
+                carCard.innerHTML = `
+                    <div class="car-image">
+                        <img src="${car.image}" alt="${car.name}">
+                        <div class="car-badge">${car.year}</div>
+                    </div>
+                    <div class="car-info">
+                        <h3 class="car-title">${car.name}</h3>
+                        <div class="car-details">
+                            <span><i class="fas fa-tachometer-alt"></i> ${car.mileage}</span>
+                            <span><i class="fas fa-gas-pump"></i> ${car.fuel}</span>
+                            <span><i class="fas fa-car"></i> ${car.doors} portas</span>
+                        </div>
+                        <div class="car-price">${formatPrice(car.price)}</div>
+                        <div style="margin-bottom: 15px; font-size: 0.9rem; color: var(--medium-gray);">
+                            <i class="fas fa-chart-line"></i> Custo mensal: ${formatPrice(car.monthlyCost)}
+                        </div>
+                        <div class="car-buttons">
+                            <button class="btn-details" data-id="${car.id}">Detalhes</button>
+                            <a href="https://wa.me/5511999999999?text=Olá,%20tenho%20interesse%20no%20${encodeURIComponent(car.name)}%20por%20${formatPrice(car.price)}.%20Poderia%20me%20passar%20mais%20informações?" class="btn-whatsapp" target="_blank">
+                                <i class="fab fa-whatsapp"></i> WhatsApp
+                            </a>
+                            <button class="btn-reserve" data-id="${car.id}">
+                                <i class="fas fa-lock"></i> Reservar
+                            </button>
+                        </div>
+                    </div>
+                `;
+                
+                carsGrid.appendChild(carCard);
+            });
+            
+            // Adicionar evento aos botões "Detalhes"
+            document.querySelectorAll('.btn-details').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const carId = parseInt(button.getAttribute('data-id'));
+                    openCarModal(carId);
+                });
+            });
+            
+            // Adicionar evento aos botões "Reservar"
+            document.querySelectorAll('.btn-reserve').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const carId = parseInt(button.getAttribute('data-id'));
+                    reserveCar(carId);
+                });
+            });
+        }
+        
+        // Função para abrir o modal com os detalhes do carro
+        function openCarModal(carId) {
+            const car = carsData.find(v => v.id === carId);
+            
+            if (!car) return;
+            
+            // Preencher informações do modal
+            modalImage.src = car.image;
+            modalTitle.textContent = car.name;
+            modalPrice.textContent = formatPrice(car.price);
+            realCostValue.textContent = formatPrice(car.monthlyCost);
+            modalDescription.textContent = car.description;
+            
+            // Configurar botão de reserva
+            modalReserve.onclick = () => reserveCar(carId);
+            
+            // Gerar especificações
+            modalSpecs.innerHTML = `
+                <div class="spec-item">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span><strong>Ano:</strong> ${car.year}</span>
+                </div>
+                <div class="spec-item">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span><strong>Quilometragem:</strong> ${car.mileage}</span>
+                </div>
+                <div class="spec-item">
+                    <i class="fas fa-gas-pump"></i>
+                    <span><strong>Combustível:</strong> ${car.fuel}</span>
+                </div>
+                <div class="spec-item">
+                    <i class="fas fa-cog"></i>
+                    <span><strong>Câmbio:</strong> ${car.transmission}</span>
+                </div>
+                <div class="spec-item">
+                    <i class="fas fa-engine"></i>
+                    <span><strong>Motor:</strong> ${car.engine}</span>
+                </div>
+                <div class="spec-item">
+                    <i class="fas fa-palette"></i>
+                    <span><strong>Cor:</strong> ${car.color}</span>
+                </div>
+                <div class="spec-item">
+                    <i class="fas fa-door-closed"></i>
+                    <span><strong>Portas:</strong> ${car.doors}</span>
+                </div>
+                <div class="spec-item">
+                    <i class="fas fa-tag"></i>
+                    <span><strong>Marca:</strong> ${car.brand.toUpperCase()}</span>
+                </div>
+            `;
+            
+            // Gerar timeline do carro
+            carTimeline.innerHTML = '<h3>Histórico do Carro</h3>';
+            car.history.forEach(item => {
+                const timelineItem = document.createElement('div');
+                timelineItem.className = 'timeline-item';
+                timelineItem.innerHTML = `
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <strong>${item.date}</strong>: ${item.event}
+                    </div>
+                `;
+                carTimeline.appendChild(timelineItem);
+            });
+            
+            // Configurar links do WhatsApp e financiamento
+            modalWhatsApp.href = `https://wa.me/5511999999999?text=Olá,%20tenho%20interesse%20no%20${encodeURIComponent(car.name)}%20por%20${formatPrice(car.price)}.%20Poderia%20me%20passar%20mais%20informações?`;
+            modalFinancing.href = `#financing`;
+            
+            // Abrir o modal
+            carModal.style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+        
+        // Função para reservar carro
+        function reserveCar(carId) {
+            const car = carsData.find(v => v.id === carId);
+            
+            if (!car) return;
+            
+            if (confirm(`Deseja reservar o ${car.name} por 48 horas? Um sinal de R$ 2.000,00 será necessário para garantir a reserva.`)) {
+                // Simular reserva
+                const message = `Olá, gostaria de reservar o ${car.name} por 48 horas. Valor: ${formatPrice(car.price)}. Estou pronto para pagar o sinal de R$ 2.000,00.`;
+                window.open(`https://wa.me/5511999999999?text=${encodeURIComponent(message)}`, '_blank');
+                
+                // Fechar modal
+                carModal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+                
+                // Mostrar mensagem de sucesso
+                alert('Reserva iniciada! Entre em contato pelo WhatsApp para finalizar o processo.');
+                
+                // Atualizar Social Proof
+                updateSocialProof(car.name);
+            }
+        }
+        
+        // Atualizar Social Proof
+        function updateSocialProof(carName) {
+            const names = ["Maria Clara", "João Silva", "Ana Santos", "Carlos Almeida", "Fernanda Costa"];
+            const name = names[Math.floor(Math.random() * names.length)];
+            const firstName = name.split(' ')[0];
+            
+            const socialProofAvatar = socialProof.querySelector('.social-proof-avatar');
+            const socialProofName = socialProof.querySelector('.social-proof-name');
+            const socialProofAction = socialProof.querySelector('.social-proof-action');
+            
+            socialProofAvatar.textContent = firstName.substring(0, 2).toUpperCase();
+            socialProofName.textContent = name;
+            socialProofAction.textContent = carName;
+            
+            // Mostrar social proof
+            socialProof.style.display = 'block';
+            
+            // Ocultar após 10 segundos
+            setTimeout(() => {
+                socialProof.style.display = 'none';
+            }, 10000);
+        }
+        
+        // Fechar modal
+        closeModal.addEventListener('click', () => {
+            carModal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        });
+        
+        // Fechar modal ao clicar fora
+        window.addEventListener('click', (e) => {
+            if (e.target === carModal) {
+                carModal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+            if (e.target === iaModal) {
+                iaModal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        });
+        
+        // Inicializar carros
+        renderCars();
+        
+        // Sistema de Filtros
+        const applyFiltersBtn = document.getElementById('applyFilters');
+        
+        applyFiltersBtn.addEventListener('click', () => {
+            const brandFilter = document.getElementById('brand').value;
+            const yearFilter = document.getElementById('year').value;
+            const priceFilter = document.getElementById('price').value;
+            const searchFilter = document.getElementById('searchInput').value.toLowerCase();
+            
+            // Obter checkboxes selecionadas
+            const fuelCheckboxes = document.querySelectorAll('input[type="checkbox"][id^="fuel-"]:checked');
+            const transmissionCheckboxes = document.querySelectorAll('input[type="checkbox"][id^="trans-"]:checked');
+            
+            const selectedFuels = Array.from(fuelCheckboxes).map(cb => cb.value);
+            const selectedTransmissions = Array.from(transmissionCheckboxes).map(cb => cb.value);
+            
+            // Filtrar carros
+            const filteredCars = carsData.filter(car => {
+                // Filtro por marca
+                if (brandFilter && car.brand !== brandFilter) return false;
+                
+                // Filtro por ano
+                if (yearFilter && car.year !== yearFilter) return false;
+                
+                // Filtro por preço
+                if (priceFilter && car.price > parseInt(priceFilter)) return false;
+                
+                // Filtro por combustível
+                if (selectedFuels.length > 0) {
+                    const fuelLower = car.fuel.toLowerCase();
+                    if (!selectedFuels.some(fuel => fuelLower.includes(fuel))) return false;
+                }
+                
+                // Filtro por câmbio
+                if (selectedTransmissions.length > 0) {
+                    const transLower = car.transmission.toLowerCase();
+                    if (!selectedTransmissions.some(trans => transLower.includes(trans))) return false;
+                }
+                
+                // Filtro por busca textual
+                if (searchFilter) {
+                    if (!car.name.toLowerCase().includes(searchFilter) && 
+                        !car.description.toLowerCase().includes(searchFilter) &&
+                        !car.brand.toLowerCase().includes(searchFilter)) {
+                        return false;
+                    }
+                }
+                
+                return true;
+            });
+            
+            renderCars(filteredCars);
+        });
+        
+        // Sistema de Financiamento
+        const carValue = document.getElementById('carValue');
+        const entryRange = document.getElementById('entryRange');
+        const entryValueDisplay = document.getElementById('entryValueDisplay');
+        const installments = document.getElementById('installments');
+        const monthlyPayment = document.getElementById('monthlyPayment');
+        const sendSimulation = document.getElementById('sendSimulation');
+        
+        // Atualizar valor da entrada
+        entryRange.addEventListener('input', updateFinancing);
+        carValue.addEventListener('input', updateFinancing);
+        installments.addEventListener('change', updateFinancing);
+        
+        function updateFinancing() {
+            const value = parseFloat(carValue.value) || 250000;
+            const entry = parseFloat(entryRange.value) || 50000;
+            const installmentsValue = parseInt(installments.value) || 36;
+            
+            // Atualizar display da entrada
+            entryValueDisplay.textContent = formatPrice(entry);
+            
+            // Calcular parcela (simulação simples com juros de 0.8% ao mês)
+            const financedValue = value - entry;
+            const interestRate = 0.008; // 0.8% ao mês para carros
+            const monthlyRate = (financedValue * interestRate * Math.pow(1 + interestRate, installmentsValue)) / 
+                               (Math.pow(1 + interestRate, installmentsValue) - 1);
+            
+            // Atualizar display da parcela
+            monthlyPayment.textContent = formatPrice(monthlyRate || 0);
+        }
+        
+        // Inicializar cálculo
+        updateFinancing();
+        
+        // Enviar simulação por WhatsApp
+        sendSimulation.addEventListener('click', () => {
+            const value = parseFloat(carValue.value) || 250000;
+            const entry = parseFloat(entryRange.value) || 50000;
+            const installmentsValue = parseInt(installments.value) || 36;
+            const parcel = monthlyPayment.textContent;
+            
+            const message = `Olá, gostaria de simular um financiamento para carro com os seguintes dados:%0A%0A` +
+                           `*Valor do carro:* ${formatPrice(value)}%0A` +
+                           `*Entrada:* ${formatPrice(entry)}%0A` +
+                           `*Parcelas:* ${installmentsValue}x%0A` +
+                           `*Valor da parcela:* ${parcel}%0A%0A` +
+                           `Poderia me ajudar com esta simulação?`;
+            
+            window.open(`https://wa.me/5511999999999?text=${message}`, '_blank');
+        });
+        
+        // Sistema de Avaliação de Carro Usado
+        const evalValue = document.getElementById('evalValue');
+        const sendEvaluation = document.getElementById('sendEvaluation');
+        
+        // Atualizar valor estimado
+        function updateEvaluation() {
+            const brand = document.getElementById('evalBrand').value;
+            const model = document.getElementById('evalModel').value;
+            const year = parseInt(document.getElementById('evalYear').value) || 2020;
+            const km = parseInt(document.getElementById('evalKm').value) || 45000;
+            
+            // Lógica simples de avaliação (em produção, seria mais complexa)
+            let baseValue = 0;
+            
+            if (brand === "porsche" || brand === "tesla") {
+                baseValue = 200000;
+            } else if (brand === "bmw" || brand === "mercedes") {
+                baseValue = 180000;
+            } else if (brand === "audi" || brand === "landrover") {
+                baseValue = 160000;
+            } else if (brand === "jaguar") {
+                baseValue = 140000;
+            } else {
+                baseValue = 100000;
+            }
+            
+            // Ajustes por ano e km
+            const yearDiff = 2023 - year;
+            const kmDepreciation = km / 10000 * 8000;
+            
+            const estimatedValue = Math.max(baseValue - (yearDiff * 20000) - kmDepreciation, 50000);
+            
+            evalValue.textContent = formatPrice(estimatedValue);
+        }
+        
+        // Adicionar eventos para atualizar avaliação
+        document.getElementById('evalBrand').addEventListener('change', updateEvaluation);
+        document.getElementById('evalYear').addEventListener('change', updateEvaluation);
+        document.getElementById('evalKm').addEventListener('input', updateEvaluation);
+        
+        // Inicializar avaliação
+        updateEvaluation();
+        
+        // Enviar avaliação por WhatsApp
+        sendEvaluation.addEventListener('click', () => {
+            const brand = document.getElementById('evalBrand').value;
+            const model = document.getElementById('evalModel').value;
+            const year = document.getElementById('evalYear').value;
+            const km = document.getElementById('evalKm').value;
+            const value = evalValue.textContent;
+            
+            if (!brand || !model || !year || !km) {
+                alert('Por favor, preencha todos os campos da avaliação.');
+                return;
+            }
+            
+            const message = `Olá, gostaria de uma avaliação oficial do meu carro:%0A%0A` +
+                           `*Marca:* ${document.getElementById('evalBrand').options[document.getElementById('evalBrand').selectedIndex].text}%0A` +
+                           `*Modelo:* ${model}%0A` +
+                           `*Ano:* ${year}%0A` +
+                           `*Quilometragem:* ${km} km%0A` +
+                           `*Valor estimado:* ${value}%0A%0A` +
+                           `Poderia me enviar a avaliação completa?`;
+            
+            window.open(`https://wa.me/5511999999999?text=${message}`, '_blank');
+        });
+        
+        // Sistema de Test Drive
+        const scheduleTestDrive = document.getElementById('scheduleTestDrive');
+        
+        // Agendar test drive
+        scheduleTestDrive.addEventListener('click', () => {
+            const car = document.getElementById('testDriveCar').value;
+            const date = document.getElementById('testDriveDate').value;
+            const time = document.getElementById('testDriveTime').value;
+            
+            if (!car || !date || !time) {
+                alert('Por favor, preencha todos os campos do test drive.');
+                return;
+            }
+            
+            const carName = document.getElementById('testDriveCar').options[document.getElementById('testDriveCar').selectedIndex].text;
+            const message = `Olá, gostaria de agendar um test drive de carro:%0A%0A` +
+                           `*Carro:* ${carName}%0A` +
+                           `*Data:* ${date}%0A` +
+                           `*Horário:* ${time}%0A%0A` +
+                           `Poderia confirmar a disponibilidade?`;
+            
+            window.open(`https://wa.me/5511999999999?text=${message}`, '_blank');
+        });
+        
+        // Sistema de IA Assistente
+        const iaQuestionsData = [
+            {
+                id: 1,
+                question: "Qual é o seu orçamento máximo para a compra do carro?",
+                options: [
+                    "Até R$ 300.000",
+                    "Entre R$ 300.000 e R$ 500.000", 
+                    "Entre R$ 500.000 e R$ 800.000",
+                    "Acima de R$ 800.000"
+                ]
+            },
+            {
+                id: 2,
+                question: "Qual será o principal uso do carro?",
+                options: [
+                    "Uso urbano no dia a dia",
+                    "Viagens em família",
+                    "Trabalho e reuniões",
+                    "Lazer e fins de semana"
+                ]
+            },
+            {
+                id: 3,
+                question: "Qual tipo de carro você prefere?",
+                options: [
+                    "SUV (alto, espaçoso)",
+                    "Sedan (confortável, elegante)",
+                    "Esportivo (desempenho, design)",
+                    "Híbrido/Elétrico (economia, tecnologia)"
+                ]
+            },
+            {
+                id: 4,
+                question: "Qual é mais importante para você?",
+                options: [
+                    "Conforto e espaço interno",
+                    "Desempenho e potência",
+                    "Tecnologia e conectividade",
+                    "Economia e baixo custo"
+                ]
+            },
+            {
+                id: 5,
+                question: "Quantas pessoas costumam viajar com você?",
+                options: [
+                    "Até 2 pessoas",
+                    "3-4 pessoas",
+                    "5 ou mais pessoas",
+                    "Varia muito"
+                ]
+            }
+        ];
+        
+        let currentQuestion = 0;
+        let iaAnswers = {};
+        
+        // Abrir modal IA
+        function openIaModal() {
+            currentQuestion = 0;
+            iaAnswers = {};
+            renderIaQuestion();
+            iaProgressBar.style.width = '0%';
+            iaResults.style.display = 'none';
+            iaFinishBtn.style.display = 'none';
+            iaPrevBtn.style.display = 'none';
+            iaNextBtn.textContent = 'Próxima pergunta';
+            iaModal.style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+        
+        // Renderizar pergunta atual
+        function renderIaQuestion() {
+            const question = iaQuestionsData[currentQuestion];
+            iaQuestions.innerHTML = `
+                <div class="ia-question">
+                    <h3>${question.question}</h3>
+                    <div class="ia-options">
+                        ${question.options.map((option, index) => `
+                            <div class="ia-option ${iaAnswers[question.id] === option ? 'selected' : ''}" 
+                                 data-question="${question.id}" 
+                                 data-answer="${option}">
+                                ${option}
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+            
+            // Atualizar progresso
+            const progress = ((currentQuestion + 1) / iaQuestionsData.length) * 100;
+            iaProgressBar.style.width = `${progress}%`;
+            
+            // Configurar eventos para as opções
+            document.querySelectorAll('.ia-option').forEach(option => {
+                option.addEventListener('click', () => {
+                    // Remover seleção anterior
+                    document.querySelectorAll(`.ia-option[data-question="${question.id}"]`).forEach(opt => {
+                        opt.classList.remove('selected');
+                    });
+                    
+                    // Selecionar nova opção
+                    option.classList.add('selected');
+                    
+                    // Salvar resposta
+                    iaAnswers[question.id] = option.getAttribute('data-answer');
+                });
+            });
+            
+            // Atualizar botões
+            if (currentQuestion === 0) {
+                iaPrevBtn.style.display = 'none';
+            } else {
+                iaPrevBtn.style.display = 'inline-flex';
+            }
+            
+            if (currentQuestion === iaQuestionsData.length - 1) {
+                iaNextBtn.textContent = 'Finalizar';
+                iaFinishBtn.style.display = 'inline-flex';
+                iaNextBtn.style.display = 'none';
+            } else {
+                iaNextBtn.textContent = 'Próxima pergunta';
+                iaFinishBtn.style.display = 'none';
+                iaNextBtn.style.display = 'inline-flex';
+            }
+        }
+        
+        // Botões IA
+        iaPrevBtn.addEventListener('click', () => {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                renderIaQuestion();
+            }
+        });
+        
+        iaNextBtn.addEventListener('click', () => {
+            const question = iaQuestionsData[currentQuestion];
+            if (!iaAnswers[question.id]) {
+                alert('Por favor, selecione uma opção antes de continuar.');
+                return;
+            }
+            
+            if (currentQuestion < iaQuestionsData.length - 1) {
+                currentQuestion++;
+                renderIaQuestion();
+            }
+        });
+        
+        iaFinishBtn.addEventListener('click', () => {
+            const question = iaQuestionsData[currentQuestion];
+            if (!iaAnswers[question.id]) {
+                alert('Por favor, selecione uma opção antes de finalizar.');
+                return;
+            }
+            
+            showIaResults();
+        });
+        
+        // Mostrar resultados da IA
+        function showIaResults() {
+            // Lógica de recomendação baseada nas respostas
+            let recommendations = [];
+            
+            // Orçamento
+            const budget = iaAnswers[1];
+            let budgetFilter = car => true;
+            
+            if (budget === "Até R$ 300.000") {
+                budgetFilter = car => car.price <= 300000;
+            } else if (budget === "Entre R$ 300.000 e R$ 500.000") {
+                budgetFilter = car => car.price > 300000 && car.price <= 500000;
+            } else if (budget === "Entre R$ 500.000 e R$ 800.000") {
+                budgetFilter = car => car.price > 500000 && car.price <= 800000;
+            } else if (budget === "Acima de R$ 800.000") {
+                budgetFilter = car => car.price > 800000;
+            }
+            
+            // Uso principal
+            const use = iaAnswers[2];
+            let useFilter = car => true;
+            
+            if (use === "Uso urbano no dia a dia") {
+                useFilter = car => car.fuel === "Elétrico" || car.fuel === "Híbrido";
+            } else if (use === "Viagens em família") {
+                useFilter = car => car.doors >= 4 && (car.name.includes("X5") || car.name.includes("Defender") || car.name.includes("Avant"));
+            } else if (use === "Trabalho e reuniões") {
+                useFilter = car => car.brand === "mercedes" || car.brand === "bmw" || car.brand === "audi";
+            } else if (use === "Lazer e fins de semana") {
+                useFilter = car => car.brand === "porsche" || car.name.includes("911") || car.name.includes("Carrera");
+            }
+            
+            // Tipo de carro
+            const carType = iaAnswers[3];
+            let typeFilter = car => true;
+            
+            if (carType === "SUV (alto, espaçoso)") {
+                typeFilter = car => car.name.includes("X5") || car.name.includes("Defender");
+            } else if (carType === "Sedan (confortável, elegante)") {
+                typeFilter = car => car.name.includes("Classe") || car.name.includes("Model S");
+            } else if (carType === "Esportivo (desempenho, design)") {
+                typeFilter = car => car.brand === "porsche" || car.name.includes("911") || car.name.includes("Carrera");
+            } else if (carType === "Híbrido/Elétrico (economia, tecnologia)") {
+                typeFilter = car => car.fuel === "Elétrico" || car.fuel === "Híbrido";
+            }
+            
+            // Prioridade
+            const priority = iaAnswers[4];
+            let priorityFilter = car => true;
+            
+            if (priority === "Conforto e espaço interno") {
+                priorityFilter = car => car.brand === "mercedes" || car.brand === "landrover";
+            } else if (priority === "Desempenho e potência") {
+                priorityFilter = car => car.brand === "porsche" || car.engine.includes("V8") || car.engine.includes("Turbo");
+            } else if (priority === "Tecnologia e conectividade") {
+                priorityFilter = car => car.brand === "tesla" || car.brand === "audi" || car.brand === "bmw";
+            } else if (priority === "Economia e baixo custo") {
+                priorityFilter = car => car.monthlyCost <= 3000 || car.fuel === "Elétrico";
+            }
+            
+            // Capacidade
+            const capacity = iaAnswers[5];
+            let capacityFilter = car => true;
+            
+            if (capacity === "Até 2 pessoas") {
+                capacityFilter = car => car.doors === 2 || car.brand === "porsche";
+            } else if (capacity === "3-4 pessoas") {
+                capacityFilter = car => car.doors >= 4;
+            } else if (capacity === "5 ou mais pessoas") {
+                capacityFilter = car => car.doors >= 5;
+            } else if (capacity === "Varia muito") {
+                capacityFilter = car => car.doors >= 4;
+            }
+            
+            // Filtrar carros
+            recommendations = carsData.filter(car => {
+                return budgetFilter(car) && useFilter(car) && 
+                       typeFilter(car) && priorityFilter(car) && 
+                       capacityFilter(car);
+            });
+            
+            // Se não houver recomendações, mostrar os mais populares
+            if (recommendations.length === 0) {
+                recommendations = carsData.slice(0, 3);
+            }
+            
+            // Limitar a 3 recomendações
+            recommendations = recommendations.slice(0, 3);
+            
+            // Mostrar resultados
+            iaQuestions.style.display = 'none';
+            iaResults.style.display = 'block';
+            
+            iaResults.innerHTML = `
+                <h3>Baseado no seu perfil, recomendamos:</h3>
+                ${recommendations.map(car => `
+                    <div class="ia-recommendation">
+                        <div style="display: flex; gap: 20px; align-items: center;">
+                            <img src="${car.image}" alt="${car.name}" style="width: 100px; height: 70px; object-fit: cover; border-radius: 8px;">
+                            <div>
+                                <h4 style="margin-bottom: 5px;">${car.name}</h4>
+                                <p style="margin-bottom: 5px; color: var(--medium-gray);">${car.engine} • ${car.transmission}</p>
+                                <div style="display: flex; justify-content: space-between; align-items: center;">
+                                    <div>
+                                        <div style="font-size: 1.3rem; font-weight: 700; color: var(--blue-primary);">${formatPrice(car.price)}</div>
+                                        <div style="font-size: 0.9rem; color: var(--medium-gray);">Custo mensal: ${formatPrice(car.monthlyCost)}</div>
+                                    </div>
+                                    <div style="display: flex; gap: 10px;">
+                                        <button class="btn-details" data-id="${car.id}" style="padding: 8px 15px; font-size: 0.9rem;">
+                                            Detalhes
+                                        </button>
+                                        <button class="btn-whatsapp" data-id="${car.id}" style="padding: 8px 15px; font-size: 0.9rem;">
+                                            <i class="fab fa-whatsapp"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `).join('')}
+                <div style="text-align: center; margin-top: 20px;">
+                    <button class="btn-primary" id="seeAllRecommendations" style="padding: 12px 30px;">
+                        Ver todos os carros recomendados
+                    </button>
+                </div>
+            `;
+            
+            // Adicionar eventos aos botões dos resultados
+            document.querySelectorAll('#iaResults .btn-details').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const carId = parseInt(button.getAttribute('data-id'));
+                    iaModal.style.display = 'none';
+                    document.body.style.overflow = 'auto';
+                    openCarModal(carId);
+                });
+            });
+            
+            document.querySelectorAll('#iaResults .btn-whatsapp').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const carId = parseInt(button.getAttribute('data-id'));
+                    const car = carsData.find(v => v.id === carId);
+                    
+                    if (car) {
+                        const message = `Olá, recebi a recomendação do ${car.name} pelo Assistente IA da TRW Cars. Poderia me passar mais informações?`;
+                        window.open(`https://wa.me/5511999999999?text=${encodeURIComponent(message)}`, '_blank');
+                    }
+                });
+            });
+            
+            document.getElementById('seeAllRecommendations').addEventListener('click', () => {
+                iaModal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+                
+                // Aplicar filtros para mostrar apenas os recomendados
+                document.getElementById('brand').value = '';
+                document.getElementById('year').value = '';
+                
+                // Mostrar carros recomendados
+                renderCars(recommendations);
+                
+                // Rolar para a seção de carros
+                document.getElementById('cars').scrollIntoView({ behavior: 'smooth' });
+            });
+        }
+        
+        // Abrir modal IA a partir de vários botões
+        openIaModalBtn.addEventListener('click', openIaModal);
+        heroIaBtn.addEventListener('click', openIaModal);
+        heroIaBtn2.addEventListener('click', openIaModal);
+        heroIaBtn3.addEventListener('click', openIaModal);
+        aboutIaBtn.addEventListener('click', openIaModal);
+        
+        // Social Proof inicial
+        function showSocialProof() {
+            // Mostrar social proof após 5 segundos
+            setTimeout(() => {
+                socialProof.style.display = 'block';
+            }, 5000);
+            
+            // Alternar entre diferentes mensagens
+            const messages = [
+                { name: "Maria Clara", action: "reservou um BMW X5 2022" },
+                { name: "João Silva", action: "comprou um Mercedes Classe C" },
+                { name: "Ana Santos", action: "agendou test drive de Tesla Model Y" },
+                { name: "Carlos Almeida", action: "solicitou avaliação do seu carro" },
+                { name: "Fernanda Costa", action: "finalizou financiamento de Porsche Cayenne" }
+            ];
+            
+            let currentMessage = 0;
+            
+            // Alternar mensagens a cada 8 segundos
+            setInterval(() => {
+                if (socialProof.style.display === 'block') {
+                    const message = messages[currentMessage % messages.length];
+                    socialProof.querySelector('.social-proof-avatar').textContent = 
+                        message.name.split(' ')[0][0] + message.name.split(' ')[1][0];
+                    socialProof.querySelector('.social-proof-name').textContent = message.name;
+                    socialProof.querySelector('.social-proof-action').textContent = message.action;
+                    currentMessage++;
+                }
+            }, 8000);
+        }
+        
+        closeSocialProof.addEventListener('click', () => {
+            socialProof.style.display = 'none';
+        });
+        
+        // Inicializar social proof
+        showSocialProof();
+        
+        // Smooth scroll para links internos
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Configurar data mínima para test drive (hoje)
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('testDriveDate').min = today;
+        
+        console.log('TRW Cars - Site carregado com sucesso!');
+    </script>
+</body>
+</html>
